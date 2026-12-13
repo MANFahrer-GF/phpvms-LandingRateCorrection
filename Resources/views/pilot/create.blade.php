@@ -211,7 +211,7 @@ textarea.lrc-inp { resize:vertical;min-height:110px; }
             </div>
             <div class="info-item {{ ($pirep->landing_rate === null || $pirep->landing_rate >= -20) ? 'bad' : '' }}">
                 <div class="lbl">{{ $t['current_rate'] }}</div>
-                <div class="val">{{ $pirep->landing_rate !== null ? $pirep->landing_rate.' ft/min' : 'n/a' }}</div>
+                <div class="val">{{ $pirep->landing_rate !== null ? (int) round($pirep->landing_rate).' ft/min' : 'n/a' }}</div>
             </div>
             <div class="info-item">
                 <div class="lbl">{{ $t['aircraft'] }}</div>

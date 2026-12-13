@@ -560,10 +560,10 @@ html.ap-light .lrc-solid .gd-sec-body     { background: {{ $appearance['kpi_l'] 
       </td>
       <td style="color:var(--ap-muted);font-size:.82rem">{{ $p->aircraft?->registration ?? $p->aircraft?->name ?? '–' }}</td>
       <td style="text-align:right">
-        <span class="lrc-rt {{ $rc }}">{{ $rate !== null ? $rate.' ft/min' : $t['no_val'] }}</span>
+        <span class="lrc-rt {{ $rc }}">{{ $rate !== null ? (int) round($rate).' ft/min' : $t['no_val'] }}</span>
         @if($isImp)<br><span class="lrc-tag lrc-tag-im">⚠ imp.</span>@endif
         @if($corr && $corr->isApproved())
-          <br><span style="font-size:.74rem;color:#4ade80">✓ {{ $corr->requested_landing_rate }} ft/min</span>
+          <br><span style="font-size:.74rem;color:#4ade80">✓ {{ (int) round($corr->requested_landing_rate) }} ft/min</span>
         @endif
       </td>
       <td style="text-align:center">
@@ -604,8 +604,8 @@ html.ap-light .lrc-solid .gd-sec-body     { background: {{ $appearance['kpi_l'] 
               <dd>{{ $corr->reason }}
                 @if($corr->requested_landing_rate)
                   <div style="font-size:.78rem;color:var(--ap-muted);margin-top:.3rem;font-family:var(--ap-font-mono)">
-                    {{ $t['requested'] }}: <strong style="color:#4ade80">{{ $corr->requested_landing_rate }} ft/min</strong>
-                    {{ $t['instead_of'] }} <strong style="color:#f87171">{{ $corr->original_landing_rate }} ft/min</strong>
+                    {{ $t['requested'] }}: <strong style="color:#4ade80">{{ (int) round($corr->requested_landing_rate) }} ft/min</strong>
+                    {{ $t['instead_of'] }} <strong style="color:#f87171">{{ $corr->original_landing_rate !== null ? (int) round($corr->original_landing_rate).' ft/min' : $t['no_val'] }}</strong>
                   </div>
                 @endif
               </dd>
@@ -676,7 +676,7 @@ html.ap-light .lrc-solid .gd-sec-body     { background: {{ $appearance['kpi_l'] 
       </td>
       <td style="color:var(--ap-muted);font-size:.82rem">{{ $p->aircraft?->registration ?? $p->aircraft?->name ?? '–' }}</td>
       <td style="text-align:right">
-        <span class="lrc-rt lrc-rb">{{ $p->landing_rate !== null ? $p->landing_rate.' ft/min' : $t['no_val'] }}</span>
+        <span class="lrc-rt lrc-rb">{{ $p->landing_rate !== null ? (int) round($p->landing_rate).' ft/min' : $t['no_val'] }}</span>
       </td>
       <td style="text-align:center">
         <a href="{{ route('lrc.pilot.create', $p->id) }}" class="lrc-btn lrc-btn-imp">
@@ -723,8 +723,8 @@ html.ap-light .lrc-solid .gd-sec-body     { background: {{ $appearance['kpi_l'] 
       <td style="font-size:.84rem">
         @if($lp){{ $lp->dpt_airport_id }} → {{ $lp->arr_airport_id }}@else–@endif
       </td>
-      <td style="text-align:right"><span class="lrc-rt lrc-rb">{{ $log->original_landing_rate }} ft/min</span></td>
-      <td style="text-align:right"><span class="lrc-rt lrc-rg">{{ $log->requested_landing_rate }} ft/min</span></td>
+      <td style="text-align:right"><span class="lrc-rt lrc-rb">{{ $log->original_landing_rate !== null ? (int) round($log->original_landing_rate).' ft/min' : $t['no_val'] }}</span></td>
+      <td style="text-align:right"><span class="lrc-rt lrc-rg">{{ (int) round($log->requested_landing_rate) }} ft/min</span></td>
       <td style="text-align:center">
         @if($log->isPending()) <span class="lrc-ap lrc-ap-wa">⏳ {{ $t['pending'] }}</span>
         @elseif($log->isApproved())<span class="lrc-ap lrc-ap-ok">✓ {{ $t['approved'] }}</span>
