@@ -5,6 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.2.7] — 2026-12-14
+
+### Changed
+- **Pilot pages use Phosphor icons instead of emojis and text symbols.** Tabs, the built-in guide, empty states, status tags and the request form showed emojis (📖, 📊, ⏳ …) and characters like ≡ or ✦, which render differently on every system and clash with most themes. They are now Phosphor icons, which the module already loaded. The request form now loads the icon font as well. No change to data or behaviour.
+
+---
+
 ## [1.2.6] — 2026-12-13
 
 ### Fixed

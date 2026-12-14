@@ -39,6 +39,7 @@ $t = [
 
 @section('content')
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2/src/fill/style.css" rel="stylesheet">
 
 {{-- Same theme detection as AirlineInfoPulse --}}
 <script>
@@ -169,13 +170,13 @@ textarea.lrc-inp { resize:vertical;min-height:110px; }
 
 {{-- Back link --}}
 <a href="{{ route('lrc.pilot.index') }}" class="lrc-back">
-    ← {{ $t['back'] }}
+    <i class="ph-fill ph-arrow-left" aria-hidden="true"></i> {{ $t['back'] }}
 </a>
 
 {{-- Validation errors --}}
 @if($errors->any())
 <div class="err-box">
-    <strong>✗ {{ $lang==='en' ? 'Please fix the following errors:' : 'Bitte korrigiere folgende Fehler:' }}</strong>
+    <strong><i class="ph-fill ph-x" aria-hidden="true"></i> {{ $lang==='en' ? 'Please fix the following errors:' : 'Bitte korrigiere folgende Fehler:' }}</strong>
     <ul>
         @foreach($errors->all() as $error)
             <li>{{ $error }}</li>
@@ -186,13 +187,13 @@ textarea.lrc-inp { resize:vertical;min-height:110px; }
 
 {{-- Flash --}}
 @if(session('error'))
-<div class="err-box">✗ {{ session('error') }}</div>
+<div class="err-box"><i class="ph-fill ph-x" aria-hidden="true"></i> {{ session('error') }}</div>
 @endif
 
 {{-- PIREP Info --}}
 <div class="lrc-card">
     <div class="lrc-card-head">
-        <span style="color:var(--ap-blue);font-size:1.1rem">✈</span>
+        <span style="color:var(--ap-blue);font-size:1.1rem"><i class="ph-fill ph-airplane-tilt" aria-hidden="true"></i></span>
         <h5>{{ $t['pirep_info'] }}</h5>
     </div>
     <div class="lrc-card-body">
@@ -224,7 +225,7 @@ textarea.lrc-inp { resize:vertical;min-height:110px; }
 {{-- Form --}}
 <div class="lrc-card">
     <div class="lrc-card-head">
-        <span style="color:var(--ap-blue);font-size:1.1rem">✎</span>
+        <span style="color:var(--ap-blue);font-size:1.1rem"><i class="ph-fill ph-pencil-simple" aria-hidden="true"></i></span>
         <h5>{{ $t['form_title'] }}</h5>
     </div>
     <div class="lrc-card-body">
@@ -252,7 +253,7 @@ textarea.lrc-inp { resize:vertical;min-height:110px; }
                 </div>
                 <div class="lrc-hint">{{ $t['rate_hint'] }}</div>
                 @error('requested_landing_rate')
-                    <div class="lrc-err">✗ {{ $message }}</div>
+                    <div class="lrc-err"><i class="ph-fill ph-x" aria-hidden="true"></i> {{ $message }}</div>
                 @enderror
             </div>
 
@@ -268,7 +269,7 @@ textarea.lrc-inp { resize:vertical;min-height:110px; }
                           required>{{ old('reason') }}</textarea>
                 <div class="lrc-hint">{{ $t['reason_hint'] }}</div>
                 @error('reason')
-                    <div class="lrc-err">✗ {{ $message }}</div>
+                    <div class="lrc-err"><i class="ph-fill ph-x" aria-hidden="true"></i> {{ $message }}</div>
                 @enderror
             </div>
 
@@ -286,7 +287,7 @@ textarea.lrc-inp { resize:vertical;min-height:110px; }
                 </div>
                 <div class="lrc-hint">{{ $t['evidence_hint'] }}</div>
                 @error('evidence')
-                    <div class="lrc-err">✗ {{ $message }}</div>
+                    <div class="lrc-err"><i class="ph-fill ph-x" aria-hidden="true"></i> {{ $message }}</div>
                 @enderror
             </div>
 
@@ -297,7 +298,7 @@ textarea.lrc-inp { resize:vertical;min-height:110px; }
                 <input type="checkbox" name="notify_on_decision" value="1"
                        {{ old('notify_on_decision', '1') ? 'checked' : '' }}>
                 <div class="lrc-check-lbl">
-                    <div class="ct">✉ {{ $t['notify_label'] }}</div>
+                    <div class="ct"><i class="ph-fill ph-envelope-simple" aria-hidden="true"></i> {{ $t['notify_label'] }}</div>
                     <div class="cs">{{ $t['notify_sub'] }}</div>
                 </div>
             </label>
@@ -311,10 +312,10 @@ textarea.lrc-inp { resize:vertical;min-height:110px; }
             {{-- Actions --}}
             <div class="lrc-actions">
                 <button type="submit" class="btn-submit">
-                    ✓ {{ $t['submit'] }}
+                    <i class="ph-fill ph-check" aria-hidden="true"></i> {{ $t['submit'] }}
                 </button>
                 <a href="{{ route('lrc.pilot.index') }}" class="btn-cancel">
-                    ✗ {{ $t['cancel'] }}
+                    <i class="ph-fill ph-x" aria-hidden="true"></i> {{ $t['cancel'] }}
                 </a>
             </div>
 

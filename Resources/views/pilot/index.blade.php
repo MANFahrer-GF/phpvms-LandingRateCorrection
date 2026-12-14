@@ -492,37 +492,37 @@ html.ap-light .lrc-solid .gd-sec-body     { background: {{ $appearance['kpi_l'] 
 
 {{-- Hero --}}
 <div class="lrc-hero">
-  <h4>✈ {{ $t['title'] }}</h4>
+  <h4><i class="ph-fill ph-airplane-tilt" aria-hidden="true"></i> {{ $t['title'] }}</h4>
   <p>{{ $t['subtitle'] }}</p>
 </div>
 
 {{-- Flash --}}
-@if(session('success'))<div class="lrc-alert lrc-alert-ok">✓ {{ session('success') }}</div>@endif
-@if(session('warning'))<div class="lrc-alert lrc-alert-wa">⚠ {{ session('warning') }}</div>@endif
-@if(session('error'))  <div class="lrc-alert lrc-alert-er">✗ {{ session('error') }}</div>@endif
+@if(session('success'))<div class="lrc-alert lrc-alert-ok"><i class="ph-fill ph-check" aria-hidden="true"></i> {{ session('success') }}</div>@endif
+@if(session('warning'))<div class="lrc-alert lrc-alert-wa"><i class="ph-fill ph-warning" aria-hidden="true"></i> {{ session('warning') }}</div>@endif
+@if(session('error'))  <div class="lrc-alert lrc-alert-er"><i class="ph-fill ph-x" aria-hidden="true"></i> {{ session('error') }}</div>@endif
 
 {{-- Tabs --}}
 <div class="lrc-tabs">
   <button class="lrc-tab on" id="ltb-flights" onclick="lrcTab('flights',this)">
-    ≡ {{ $t['tab_flights'] }}
+    <i class="ph-fill ph-list" aria-hidden="true"></i> {{ $t['tab_flights'] }}
   </button>
   <button class="lrc-tab" id="ltb-imp" onclick="lrcTab('imp',this)">
-    ⚠ {{ $t['tab_imp'] }}
+    <i class="ph-fill ph-warning" aria-hidden="true"></i> {{ $t['tab_imp'] }}
     @if($impCount > 0)<span class="lrc-tc lrc-tc-r">{{ $impCount }}</span>@endif
   </button>
   <button class="lrc-tab" id="ltb-audit" onclick="lrcTab('audit',this)">
-    ✦ {{ $t['tab_audit'] }}
+    <i class="ph-fill ph-files" aria-hidden="true"></i> {{ $t['tab_audit'] }}
     @if($pendCount > 0)<span class="lrc-tc lrc-tc-a">{{ $pendCount }}</span>@endif
   </button>
   <button class="lrc-tab" id="ltb-guide" onclick="lrcTab('guide',this)">
-    📖 {{ $t['tab_guide'] }}
+    <i class="ph-fill ph-book-open" aria-hidden="true"></i> {{ $t['tab_guide'] }}
   </button>
 </div>
 
 {{-- ═══ TAB 1: MY FLIGHTS ═══ --}}
 <div class="lrc-panel on" id="lrc-panel-flights">
 @if($pireps->isEmpty())
-  <div class="lrc-empty"><span class="lrc-empty-ico">📭</span>{{ $t['no_flights'] }}</div>
+  <div class="lrc-empty"><span class="lrc-empty-ico"><i class="ph-fill ph-tray" aria-hidden="true"></i></span>{{ $t['no_flights'] }}</div>
 @else
 <div class="lrc-card">
   <div class="lrc-tw">
@@ -561,36 +561,36 @@ html.ap-light .lrc-solid .gd-sec-body     { background: {{ $appearance['kpi_l'] 
       <td style="color:var(--ap-muted);font-size:.82rem">{{ $p->aircraft?->registration ?? $p->aircraft?->name ?? '–' }}</td>
       <td style="text-align:right">
         <span class="lrc-rt {{ $rc }}">{{ $rate !== null ? (int) round($rate).' ft/min' : $t['no_val'] }}</span>
-        @if($isImp)<br><span class="lrc-tag lrc-tag-im">⚠ imp.</span>@endif
+        @if($isImp)<br><span class="lrc-tag lrc-tag-im"><i class="ph-fill ph-warning" aria-hidden="true"></i> imp.</span>@endif
         @if($corr && $corr->isApproved())
-          <br><span style="font-size:.74rem;color:#4ade80">✓ {{ (int) round($corr->requested_landing_rate) }} ft/min</span>
+          <br><span style="font-size:.74rem;color:#4ade80"><i class="ph-fill ph-check" aria-hidden="true"></i> {{ (int) round($corr->requested_landing_rate) }} ft/min</span>
         @endif
       </td>
       <td style="text-align:center">
         @if(!$corr)<span style="color:var(--ap-muted)">–</span>
-        @elseif($corr->isPending()) <span class="lrc-tag lrc-tag-wa">⏳ {{ $t['pending'] }}</span>
-        @elseif($corr->isApproved())<span class="lrc-tag lrc-tag-ok">✓ {{ $t['approved'] }}</span>
-        @else                        <span class="lrc-tag lrc-tag-er">✗ {{ $t['rejected'] }}</span>
+        @elseif($corr->isPending()) <span class="lrc-tag lrc-tag-wa"><i class="ph-fill ph-hourglass-medium" aria-hidden="true"></i> {{ $t['pending'] }}</span>
+        @elseif($corr->isApproved())<span class="lrc-tag lrc-tag-ok"><i class="ph-fill ph-check" aria-hidden="true"></i> {{ $t['approved'] }}</span>
+        @else                        <span class="lrc-tag lrc-tag-er"><i class="ph-fill ph-x" aria-hidden="true"></i> {{ $t['rejected'] }}</span>
         @endif
       </td>
       <td style="text-align:center">
         @if($hasDet)
           <button class="lrc-btn-dt" id="lbtn{{ $did }}" onclick="lrcDet('{{ $did }}',this)">
-            ▼ Info
+            <i class="ph-fill ph-caret-down" aria-hidden="true"></i> Info
           </button>
         @else<span style="color:var(--ap-muted)">–</span>@endif
       </td>
       <td style="text-align:center">
         @if($corr && $corr->isPending())
-          <span class="lrc-btn lrc-btn-pen">⏳ {{ $t['pending'] }}</span>
+          <span class="lrc-btn lrc-btn-pen"><i class="ph-fill ph-hourglass-medium" aria-hidden="true"></i> {{ $t['pending'] }}</span>
         @elseif($corr && $corr->isApproved())
-          <span class="lrc-btn lrc-btn-app">✓ {{ $t['approved'] }}</span>
+          <span class="lrc-btn lrc-btn-app"><i class="ph-fill ph-check" aria-hidden="true"></i> {{ $t['approved'] }}</span>
         @elseif($canReq)
           <a href="{{ route('lrc.pilot.create', $p->id) }}"
              class="lrc-btn {{ $isImp ? 'lrc-btn-imp' : 'lrc-btn-fix' }}">
             {{ $corr ? $t['btn_redo'] : $t['btn_fix'] }}
           </a>
-        @else<span style="color:var(--ap-muted)">🔒</span>@endif
+        @else<span style="color:var(--ap-muted)"><i class="ph-fill ph-lock-simple" aria-hidden="true"></i></span>@endif
       </td>
     </tr>
     @if($hasDet)
@@ -649,11 +649,11 @@ html.ap-light .lrc-solid .gd-sec-body     { background: {{ $appearance['kpi_l'] 
 {{-- ═══ TAB 2: IMPLAUSIBLE ═══ --}}
 <div class="lrc-panel" id="lrc-panel-imp">
 @if($implausiblePireps->isEmpty())
-  <div class="lrc-empty" style="color:#4ade80"><span class="lrc-empty-ico">✓</span>{{ $t['no_imp'] }}</div>
+  <div class="lrc-empty" style="color:#4ade80"><span class="lrc-empty-ico"><i class="ph-fill ph-check" aria-hidden="true"></i></span>{{ $t['no_imp'] }}</div>
 @else
 <div class="lrc-imp-wrap">
   <div class="lrc-imp-head">
-    <h6>⚠ {{ $impCount }} × {{ $t['imp_title'] }}</h6>
+    <h6><i class="ph-fill ph-warning" aria-hidden="true"></i> {{ $impCount }} × {{ $t['imp_title'] }}</h6>
   </div>
   <div class="lrc-imp-desc">{{ $t['imp_desc'] }}</div>
   <div class="lrc-tw">
@@ -695,7 +695,7 @@ html.ap-light .lrc-solid .gd-sec-body     { background: {{ $appearance['kpi_l'] 
 {{-- ═══ TAB 3: MY REQUESTS ═══ --}}
 <div class="lrc-panel" id="lrc-panel-audit">
 @if($auditLog->isEmpty())
-  <div class="lrc-empty"><span class="lrc-empty-ico">✦</span>{{ $t['no_req'] }}</div>
+  <div class="lrc-empty"><span class="lrc-empty-ico"><i class="ph-fill ph-files" aria-hidden="true"></i></span>{{ $t['no_req'] }}</div>
 @else
 <div class="lrc-card">
   <div class="lrc-tw">
@@ -726,9 +726,9 @@ html.ap-light .lrc-solid .gd-sec-body     { background: {{ $appearance['kpi_l'] 
       <td style="text-align:right"><span class="lrc-rt lrc-rb">{{ $log->original_landing_rate !== null ? (int) round($log->original_landing_rate).' ft/min' : $t['no_val'] }}</span></td>
       <td style="text-align:right"><span class="lrc-rt lrc-rg">{{ (int) round($log->requested_landing_rate) }} ft/min</span></td>
       <td style="text-align:center">
-        @if($log->isPending()) <span class="lrc-ap lrc-ap-wa">⏳ {{ $t['pending'] }}</span>
-        @elseif($log->isApproved())<span class="lrc-ap lrc-ap-ok">✓ {{ $t['approved'] }}</span>
-        @else                      <span class="lrc-ap lrc-ap-er">✗ {{ $t['rejected'] }}</span>
+        @if($log->isPending()) <span class="lrc-ap lrc-ap-wa"><i class="ph-fill ph-hourglass-medium" aria-hidden="true"></i> {{ $t['pending'] }}</span>
+        @elseif($log->isApproved())<span class="lrc-ap lrc-ap-ok"><i class="ph-fill ph-check" aria-hidden="true"></i> {{ $t['approved'] }}</span>
+        @else                      <span class="lrc-ap lrc-ap-er"><i class="ph-fill ph-x" aria-hidden="true"></i> {{ $t['rejected'] }}</span>
         @endif
       </td>
       <td>
@@ -768,7 +768,7 @@ function lrcDet(id, btn) {
     row.style.display = open ? 'table-row' : 'none';
     if (btn) {
         btn.classList.toggle('open', open);
-        btn.innerHTML = open ? '▲ Info' : '▼ Info';
+        btn.innerHTML = open ? '<i class="ph-fill ph-caret-up" aria-hidden="true"></i> Info' : '<i class="ph-fill ph-caret-down" aria-hidden="true"></i> Info';
     }
 }
 (function() {
@@ -893,23 +893,23 @@ html.ap-light .gd-codeblock{background:#f1f5f9;color:#0e7490;border-color:#cbd5e
 
 <div class="gd" style="padding:1.5rem 0">
 <div class="gd-hero">
-  <h2>📋 {{ __($g.'guide_title') }}</h2>
+  <h2><i class="ph-fill ph-clipboard-text" aria-hidden="true"></i> {{ __($g.'guide_title') }}</h2>
   <p>{{ __($g.'guide_subtitle') }}</p>
 </div>
 
 {{-- CARD GRID --}}
 <div class="gd-grid">
-  <a href="#gen-what"   class="gd-c"><span class="gd-ci">❓</span><div class="gd-ct"><div class="t">{{ __($g.'guide_nav_what') }}</div><div class="s">{{ __($g.'guide_nav_what_sub') }}</div></div></a>
-  <a href="#gen-rates"  class="gd-c"><span class="gd-ci">📊</span><div class="gd-ct"><div class="t">{{ __($g.'guide_nav_rates') }}</div><div class="s">{{ __($g.'guide_nav_rates_sub') }}</div></div></a>
-  <a href="#gen-submit" class="gd-c"><span class="gd-ci">✏️</span><div class="gd-ct"><div class="t">{{ __($g.'guide_nav_submit') }}</div><div class="s">{{ __($g.'guide_nav_submit_sub') }}</div></div></a>
-  <a href="#gen-status" class="gd-c"><span class="gd-ci">🔄</span><div class="gd-ct"><div class="t">{{ __($g.'guide_nav_status') }}</div><div class="s">{{ __($g.'guide_nav_status_sub') }}</div></div></a>
-  <a href="#gen-faq"    class="gd-c"><span class="gd-ci">💬</span><div class="gd-ct"><div class="t">{{ __($g.'guide_nav_faq') }}</div><div class="s">{{ __($g.'guide_nav_faq_sub') }}</div></div></a>
+  <a href="#gen-what"   class="gd-c"><span class="gd-ci"><i class="ph-fill ph-question" aria-hidden="true"></i></span><div class="gd-ct"><div class="t">{{ __($g.'guide_nav_what') }}</div><div class="s">{{ __($g.'guide_nav_what_sub') }}</div></div></a>
+  <a href="#gen-rates"  class="gd-c"><span class="gd-ci"><i class="ph-fill ph-chart-bar" aria-hidden="true"></i></span><div class="gd-ct"><div class="t">{{ __($g.'guide_nav_rates') }}</div><div class="s">{{ __($g.'guide_nav_rates_sub') }}</div></div></a>
+  <a href="#gen-submit" class="gd-c"><span class="gd-ci"><i class="ph-fill ph-pencil-simple" aria-hidden="true"></i></span><div class="gd-ct"><div class="t">{{ __($g.'guide_nav_submit') }}</div><div class="s">{{ __($g.'guide_nav_submit_sub') }}</div></div></a>
+  <a href="#gen-status" class="gd-c"><span class="gd-ci"><i class="ph-fill ph-arrows-clockwise" aria-hidden="true"></i></span><div class="gd-ct"><div class="t">{{ __($g.'guide_nav_status') }}</div><div class="s">{{ __($g.'guide_nav_status_sub') }}</div></div></a>
+  <a href="#gen-faq"    class="gd-c"><span class="gd-ci"><i class="ph-fill ph-chat-circle-text" aria-hidden="true"></i></span><div class="gd-ct"><div class="t">{{ __($g.'guide_nav_faq') }}</div><div class="s">{{ __($g.'guide_nav_faq_sub') }}</div></div></a>
   @if(auth()->user()->hasRole('admin'))
-  <a href="#gen-admintabs"   class="gd-c adm"><span class="gd-ci">🧭</span><div class="gd-ct"><div class="t">{{ __($g.'guide_nav_admintabs') }} <span class="gd-abadge">ADMIN</span></div><div class="s">{{ __($g.'guide_nav_admintabs_sub') }}</div></div></a>
-  <a href="#gen-review"      class="gd-c adm"><span class="gd-ci">🔍</span><div class="gd-ct"><div class="t">{{ __($g.'guide_nav_review') }} <span class="gd-abadge">ADMIN</span></div><div class="s">{{ __($g.'guide_nav_review_sub') }}</div></div></a>
-  <a href="#gen-direct"      class="gd-c adm"><span class="gd-ci">⚡</span><div class="gd-ct"><div class="t">{{ __($g.'guide_nav_direct') }} <span class="gd-abadge">ADMIN</span></div><div class="s">{{ __($g.'guide_nav_direct_sub') }}</div></div></a>
-  <a href="#gen-notify"      class="gd-c adm"><span class="gd-ci">✉️</span><div class="gd-ct"><div class="t">{{ __($g.'guide_nav_notify') }} <span class="gd-abadge">ADMIN</span></div><div class="s">{{ __($g.'guide_nav_notify_sub') }}</div></div></a>
-  <a href="#gen-navlinks"    class="gd-c adm"><span class="gd-ci">🔗</span><div class="gd-ct"><div class="t">{{ __($g.'guide_nav_navlinks') }} <span class="gd-abadge">ADMIN</span></div><div class="s">{{ __($g.'guide_nav_navlinks_sub') }}</div></div></a>
+  <a href="#gen-admintabs"   class="gd-c adm"><span class="gd-ci"><i class="ph-fill ph-compass" aria-hidden="true"></i></span><div class="gd-ct"><div class="t">{{ __($g.'guide_nav_admintabs') }} <span class="gd-abadge">ADMIN</span></div><div class="s">{{ __($g.'guide_nav_admintabs_sub') }}</div></div></a>
+  <a href="#gen-review"      class="gd-c adm"><span class="gd-ci"><i class="ph-fill ph-magnifying-glass" aria-hidden="true"></i></span><div class="gd-ct"><div class="t">{{ __($g.'guide_nav_review') }} <span class="gd-abadge">ADMIN</span></div><div class="s">{{ __($g.'guide_nav_review_sub') }}</div></div></a>
+  <a href="#gen-direct"      class="gd-c adm"><span class="gd-ci"><i class="ph-fill ph-lightning" aria-hidden="true"></i></span><div class="gd-ct"><div class="t">{{ __($g.'guide_nav_direct') }} <span class="gd-abadge">ADMIN</span></div><div class="s">{{ __($g.'guide_nav_direct_sub') }}</div></div></a>
+  <a href="#gen-notify"      class="gd-c adm"><span class="gd-ci"><i class="ph-fill ph-envelope-simple" aria-hidden="true"></i></span><div class="gd-ct"><div class="t">{{ __($g.'guide_nav_notify') }} <span class="gd-abadge">ADMIN</span></div><div class="s">{{ __($g.'guide_nav_notify_sub') }}</div></div></a>
+  <a href="#gen-navlinks"    class="gd-c adm"><span class="gd-ci"><i class="ph-fill ph-link" aria-hidden="true"></i></span><div class="gd-ct"><div class="t">{{ __($g.'guide_nav_navlinks') }} <span class="gd-abadge">ADMIN</span></div><div class="s">{{ __($g.'guide_nav_navlinks_sub') }}</div></div></a>
   @endif
 </div>
 
@@ -917,7 +917,7 @@ html.ap-light .gd-codeblock{background:#f1f5f9;color:#0e7490;border-color:#cbd5e
 
 {{-- SECTION: WHAT --}}
 <div class="gd-sec" id="gen-what">
-  <h3>❓ {{ __($g.'guide_what_title') }}</h3>
+  <h3><i class="ph-fill ph-question" aria-hidden="true"></i> {{ __($g.'guide_what_title') }}</h3>
 <div class="gd-sec-body">
   <p>{!! __($g.'guide_what_p1') !!}</p>
   <p>{!! __($g.'guide_what_p2') !!}</p>
@@ -929,32 +929,32 @@ html.ap-light .gd-codeblock{background:#f1f5f9;color:#0e7490;border-color:#cbd5e
 
 {{-- SECTION: RATES --}}
 <div class="gd-sec" id="gen-rates">
-  <h3>📊 {{ __($g.'guide_rates_title') }}</h3>
+  <h3><i class="ph-fill ph-chart-bar" aria-hidden="true"></i> {{ __($g.'guide_rates_title') }}</h3>
 <div class="gd-sec-body">
   <p>{{ __($g.'guide_rates_intro') }}</p>
   <div class="gd-rategrid">
     <div class="gd-rb" style="background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3)">
-      <div style="font-weight:700;color:#4ade80;font-family:var(--ap-font-head);font-size:.88rem">✈ {{ __($g.'guide_rates_smooth') }}</div>
+      <div style="font-weight:700;color:#4ade80;font-family:var(--ap-font-head);font-size:.88rem"><i class="ph-fill ph-airplane-tilt" aria-hidden="true"></i> {{ __($g.'guide_rates_smooth') }}</div>
       <div style="font-family:var(--ap-font-mono);font-size:.8rem;margin:.2rem 0;color:var(--ap-text)">{{ __($g.'guide_rates_smooth_range') }}</div>
       <div style="font-size:.75rem;color:var(--ap-muted)">{{ __($g.'guide_rates_smooth_desc') }}</div>
     </div>
     <div class="gd-rb" style="background:rgba(234,179,8,.1);border:1px solid rgba(234,179,8,.3)">
-      <div style="font-weight:700;color:#fbbf24;font-family:var(--ap-font-head);font-size:.88rem">✈ {{ __($g.'guide_rates_normal') }}</div>
+      <div style="font-weight:700;color:#fbbf24;font-family:var(--ap-font-head);font-size:.88rem"><i class="ph-fill ph-airplane-tilt" aria-hidden="true"></i> {{ __($g.'guide_rates_normal') }}</div>
       <div style="font-family:var(--ap-font-mono);font-size:.8rem;margin:.2rem 0;color:var(--ap-text)">{{ __($g.'guide_rates_normal_range') }}</div>
       <div style="font-size:.75rem;color:var(--ap-muted)">{{ __($g.'guide_rates_normal_desc') }}</div>
     </div>
     <div class="gd-rb" style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3)">
-      <div style="font-weight:700;color:#f87171;font-family:var(--ap-font-head);font-size:.88rem">✈ {{ __($g.'guide_rates_hard') }}</div>
+      <div style="font-weight:700;color:#f87171;font-family:var(--ap-font-head);font-size:.88rem"><i class="ph-fill ph-airplane-tilt" aria-hidden="true"></i> {{ __($g.'guide_rates_hard') }}</div>
       <div style="font-family:var(--ap-font-mono);font-size:.8rem;margin:.2rem 0;color:var(--ap-text)">{{ __($g.'guide_rates_hard_range') }}</div>
       <div style="font-size:.75rem;color:var(--ap-muted)">{{ __($g.'guide_rates_hard_desc') }}</div>
     </div>
     <div class="gd-rb" style="background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.3)">
-      <div style="font-weight:700;color:#a78bfa;font-family:var(--ap-font-head);font-size:.88rem">⚠ {{ __($g.'guide_rates_implausible') }}</div>
+      <div style="font-weight:700;color:#a78bfa;font-family:var(--ap-font-head);font-size:.88rem"><i class="ph-fill ph-warning" aria-hidden="true"></i> {{ __($g.'guide_rates_implausible') }}</div>
       <div style="font-family:var(--ap-font-mono);font-size:.8rem;margin:.2rem 0;color:var(--ap-text)">{{ __($g.'guide_rates_implausible_range') }}</div>
       <div style="font-size:.75rem;color:var(--ap-muted)">{{ __($g.'guide_rates_implausible_desc') }}</div>
     </div>
   </div>
-  <div class="gd-warn"><strong>⚠</strong> {{ __($g.'guide_rates_warn') }}</div>
+  <div class="gd-warn"><strong><i class="ph-fill ph-warning" aria-hidden="true"></i></strong> {{ __($g.'guide_rates_warn') }}</div>
 </div>
 </div>
 
@@ -962,7 +962,7 @@ html.ap-light .gd-codeblock{background:#f1f5f9;color:#0e7490;border-color:#cbd5e
 
 {{-- SECTION: SUBMIT --}}
 <div class="gd-sec" id="gen-submit">
-  <h3>✏️ {{ __($g.'guide_submit_title') }}</h3>
+  <h3><i class="ph-fill ph-pencil-simple" aria-hidden="true"></i> {{ __($g.'guide_submit_title') }}</h3>
 <div class="gd-sec-body">
   <ol class="gd-steps">
     <li><span class="gd-n">1</span>{{ __($g.'guide_submit_step1') }}</li>
@@ -972,7 +972,7 @@ html.ap-light .gd-codeblock{background:#f1f5f9;color:#0e7490;border-color:#cbd5e
     <li><span class="gd-n">5</span>{{ __($g.'guide_submit_step5') }}</li>
     <li><span class="gd-n">6</span>{{ __($g.'guide_submit_step6') }}</li>
   </ol>
-  <div class="gd-tip"><strong>💡 Tip:</strong> {{ __($g.'guide_submit_tip') }}</div>
+  <div class="gd-tip"><strong><i class="ph-fill ph-lightbulb" aria-hidden="true"></i> Tip:</strong> {{ __($g.'guide_submit_tip') }}</div>
 </div>
 </div>
 
@@ -980,19 +980,19 @@ html.ap-light .gd-codeblock{background:#f1f5f9;color:#0e7490;border-color:#cbd5e
 
 {{-- SECTION: STATUS --}}
 <div class="gd-sec" id="gen-status">
-  <h3>🔄 {{ __($g.'guide_status_title') }}</h3>
+  <h3><i class="ph-fill ph-arrows-clockwise" aria-hidden="true"></i> {{ __($g.'guide_status_title') }}</h3>
 <div class="gd-sec-body">
   <div class="gd-statuslist">
     <div class="gd-si">
-      <span class="gd-si-ico">⏳</span>
+      <span class="gd-si-ico"><i class="ph-fill ph-hourglass-medium" aria-hidden="true"></i></span>
       <div><div class="gd-si-t">{{ __($g.'guide_status_pending') }}</div><div class="gd-si-d">{{ __($g.'guide_status_pending_desc') }}</div></div>
     </div>
     <div class="gd-si">
-      <span class="gd-si-ico">✅</span>
+      <span class="gd-si-ico"><i class="ph-fill ph-check-circle" aria-hidden="true"></i></span>
       <div><div class="gd-si-t">{{ __($g.'guide_status_approved') }}</div><div class="gd-si-d">{{ __($g.'guide_status_approved_desc') }}</div></div>
     </div>
     <div class="gd-si">
-      <span class="gd-si-ico">❌</span>
+      <span class="gd-si-ico"><i class="ph-fill ph-x-circle" aria-hidden="true"></i></span>
       <div><div class="gd-si-t">{{ __($g.'guide_status_rejected') }}</div><div class="gd-si-d">{{ __($g.'guide_status_rejected_desc') }}</div></div>
     </div>
   </div>
@@ -1003,7 +1003,7 @@ html.ap-light .gd-codeblock{background:#f1f5f9;color:#0e7490;border-color:#cbd5e
 
 {{-- SECTION: FAQ --}}
 <div class="gd-sec" id="gen-faq">
-  <h3>💬 {{ __($g.'guide_faq_title') }}</h3>
+  <h3><i class="ph-fill ph-chat-circle-text" aria-hidden="true"></i> {{ __($g.'guide_faq_title') }}</h3>
 <div class="gd-sec-body">
   <div class="gd-faq-q">{{ __($g.'guide_faq_q1') }}</div>
   <div class="gd-faq-a">{{ __($g.'guide_faq_a1') }}</div>
@@ -1021,11 +1021,11 @@ html.ap-light .gd-codeblock{background:#f1f5f9;color:#0e7490;border-color:#cbd5e
      ═══════════════════════════════════════════════════════════════════ --}}
 @if(auth()->user()->hasRole('admin'))
 <div class="gd-admin-section">
-<div class="gd-admin-header">🔐 {{ __($g.'guide_admin_only') }}</div>
+<div class="gd-admin-header"><i class="ph-fill ph-lock-simple" aria-hidden="true"></i> {{ __($g.'guide_admin_only') }}</div>
 
 {{-- ADMIN TABS --}}
 <div class="gd-sec" id="gen-admintabs">
-  <h3>🧭 {{ __($g.'guide_admintabs_title') }}</h3>
+  <h3><i class="ph-fill ph-compass" aria-hidden="true"></i> {{ __($g.'guide_admintabs_title') }}</h3>
 <div class="gd-sec-body">
   <p>{{ __($g.'guide_admintabs_intro') }}</p>
   <table class="gd-tbl">
@@ -1045,7 +1045,7 @@ html.ap-light .gd-codeblock{background:#f1f5f9;color:#0e7490;border-color:#cbd5e
 
 {{-- REVIEW --}}
 <div class="gd-sec" id="gen-review">
-  <h3>🔍 {{ __($g.'guide_review_title') }}</h3>
+  <h3><i class="ph-fill ph-magnifying-glass" aria-hidden="true"></i> {{ __($g.'guide_review_title') }}</h3>
 <div class="gd-sec-body">
   <p>{{ __($g.'guide_review_intro') }}</p>
   <ul style="margin:.5rem 0;padding-left:1.2rem">
@@ -1054,7 +1054,7 @@ html.ap-light .gd-codeblock{background:#f1f5f9;color:#0e7490;border-color:#cbd5e
     <li>{{ __($g.'guide_review_check3') }}</li>
     <li>{{ __($g.'guide_review_check4') }}</li>
   </ul>
-  <div class="gd-tip"><strong>💡</strong> {{ __($g.'guide_review_tip') }}</div>
+  <div class="gd-tip"><strong><i class="ph-fill ph-lightbulb" aria-hidden="true"></i></strong> {{ __($g.'guide_review_tip') }}</div>
 </div>
 </div>
 
@@ -1062,7 +1062,7 @@ html.ap-light .gd-codeblock{background:#f1f5f9;color:#0e7490;border-color:#cbd5e
 
 {{-- DIRECT FIX --}}
 <div class="gd-sec" id="gen-direct">
-  <h3>⚡ {{ __($g.'guide_direct_title') }}</h3>
+  <h3><i class="ph-fill ph-lightning" aria-hidden="true"></i> {{ __($g.'guide_direct_title') }}</h3>
 <div class="gd-sec-body">
   <p>{{ __($g.'guide_direct_intro') }}</p>
   <ol class="gd-steps">
@@ -1079,7 +1079,7 @@ html.ap-light .gd-codeblock{background:#f1f5f9;color:#0e7490;border-color:#cbd5e
 
 {{-- NOTIFICATIONS --}}
 <div class="gd-sec" id="gen-notify">
-  <h3>✉️ {{ __($g.'guide_notify_title') }}</h3>
+  <h3><i class="ph-fill ph-envelope-simple" aria-hidden="true"></i> {{ __($g.'guide_notify_title') }}</h3>
 <div class="gd-sec-body">
   <p>{{ __($g.'guide_notify_intro') }}</p>
   <ul style="margin:.5rem 0;padding-left:1.2rem">
@@ -1095,7 +1095,7 @@ html.ap-light .gd-codeblock{background:#f1f5f9;color:#0e7490;border-color:#cbd5e
 
 {{-- NAV LINKS --}}
 <div class="gd-sec" id="gen-navlinks">
-  <h3>🔗 {{ __($g.'guide_navlinks_title') }}</h3>
+  <h3><i class="ph-fill ph-link" aria-hidden="true"></i> {{ __($g.'guide_navlinks_title') }}</h3>
 <div class="gd-sec-body">
   <p>{{ __($g.'guide_navlinks_intro') }}</p>
   <table class="gd-tbl">
